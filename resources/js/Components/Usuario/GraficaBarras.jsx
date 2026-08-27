@@ -32,7 +32,7 @@ const chartConfig = {
     <div>
         <Card size='sm' className="mx-auto w-full max-w-xs">
             <CardHeader>
-                <CardTitle>Ponderación edades de usuarios</CardTitle>
+                <CardTitle>Ponderación edades de usuarios PRUEBAS DE CAMBIO</CardTitle>
                 <CardDescription>Prueba de FastAPI y Shadcn</CardDescription>
             </CardHeader>
             <CardContent>
