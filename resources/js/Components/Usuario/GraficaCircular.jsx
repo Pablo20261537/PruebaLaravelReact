@@ -28,11 +28,11 @@ export const GraficaCircular = ({usuarios}) => {
     const chartConfig = {
   activos: {
     label: "Activos",
-    color: "#A020F0",
+    color: "#800080",
   },
   inactivos: {
     label: "Inactivos",
-    color: "#fff700",
+    color: "#ef4444",
   },
 } 
   return (
