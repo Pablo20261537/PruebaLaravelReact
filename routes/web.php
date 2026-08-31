@@ -27,7 +27,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     Route::get('/usuario-token', [UsuarioController::class,'obtenerToken']);
-    Route::get('/usuarios-api', [UsuarioController::class,'obtenerUsuarios']);
+    Route::get('/usuarios-api', [UsuarioController::class,'obtenerUsuarios'])->name('usuarios');
 
     Route::put('/usuarios/{id}/estatus', [UsuarioController::class, 'actualizarEstatus'])->name('usuarios.estatus');
 

@@ -1,7 +1,7 @@
 import React, {useState} from 'react'
 import {router,useForm} from '@inertiajs/react';
 import { Pen } from 'lucide-react';
-
+import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Button } from "@/components/ui/button"
 import {Table,TableBody, TableCaption,TableCell,TableHead,TableHeader,TableRow,} from "@/components/ui/table"
 import { Badge } from '@/components/ui/badge';
@@ -19,38 +19,19 @@ const [openStatus, setOpenStatus] = useState(false);
     const {data,setData,post,processing,errors,reset} =useForm({
         nombre: '',
     });
-
-    const crearUsuario = (e) =>{
-        e.preventDefault();
-
-        post('/fastJWT/public/usuarios', {
-            onSuccess: () => {
-                reset();
-            },
-        });
-    };
-
     // console.log(usuarios);
   return (
-    <div>
-        {/* <form onSubmit={crearUsuario}>
-            <input type='text' value={data.nombre} onChange={(e) => setData('nombre',e.target.value)} placeholder='Nombre'/>
-            <br/>
 
-            <Button variant="destructive" type="submit" disabled={processing}>{processing ? "Guardando" : "Crear usuario"}</Button>
-            <br/>
-            {errors.nombre && (
-                <p>{errors.nombre}</p>
-            )}
+    <AuthenticatedLayout>
 
-        </form> */}
+     <div>
 
-                    <Button variant="destructive" onClick= {() => setOpenCrear(true)}>Abrir Usuario </Button>
+                     <Button variant="destructive" onClick= {() => setOpenCrear(true)}>Abrir Usuario </Button>
 
-            <CrearUsuario usuarios={usuarios} openCrear={openCrear} setOpenCrear={setOpenCrear}/>
-        <h1>Usuarios</h1>
+             <CrearUsuario usuarios={usuarios} openCrear={openCrear} setOpenCrear={setOpenCrear}/>
+         <h1>Usuarios</h1>
             
-            {usuarios.length === 0 ?  (
+             {usuarios.length === 0 ?  (
                 <p>No hay usuarios</p>
             ): (
                 <div>
@@ -95,7 +76,9 @@ const [openStatus, setOpenStatus] = useState(false);
             </div>
             )}
     </div>
-  );
+        </AuthenticatedLayout>
+
+  )
 }
 
 export default Usuarios;

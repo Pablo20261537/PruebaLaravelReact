@@ -22,7 +22,14 @@ class UsuarioController extends Controller
 
     public function obtenerUsuarios()
     {
-        $usuariosResponse = $this->fastApi->get('/usuarios');
+        $usuariosResponse = $this->fastApi->get('/usuarios/');
+
+    //      dd([
+    //     'status' => $usuariosResponse->status(),
+    //     'body' => $usuariosResponse->body(),
+    //     'json' => $usuariosResponse->json(),
+    // ]);
+
 
         if ($usuariosResponse->failed()) {
             return response()->json([
@@ -37,9 +44,6 @@ class UsuarioController extends Controller
         ]);
     }
     
-
-
-
     public function crearUsuario(Request $request){
         //Obtener nombre enviado por React
         $nombre = $request->input('nombre');

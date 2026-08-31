@@ -25,6 +25,7 @@ class FastApiService
     private function obtenerToken(): string
     {
         $token = Session::get('fastapi_token');
+        // $token = $response->json('token');
 
         if (!$token) {
             throw new RuntimeException(
@@ -56,7 +57,8 @@ class FastApiService
             );
         }
 
-        Session::put('fastapi_token', $token);
+        // Session::put('fastapi_token', $token);
+        Session::put('fastapi_token', $response->json('token'));
 
         return $token;
     }
